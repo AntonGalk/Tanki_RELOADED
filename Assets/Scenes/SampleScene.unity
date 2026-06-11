@@ -666,38 +666,47 @@ PrefabInstance:
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalPosition.x
 <<<<<<< HEAD
+<<<<<<< HEAD
       value: -1.096056
 =======
       value: -3.3788736
 >>>>>>> parent of aa717b4 (.....)
+=======
+      value: -4.529539
+>>>>>>> parent of b03d0e0 (-....)
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.1908276
+      value: -0.8682406
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalPosition.z
 <<<<<<< HEAD
+<<<<<<< HEAD
       value: 3.6901605
+=======
+      value: -1.9311786
+>>>>>>> parent of b03d0e0 (-....)
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.1353317
+      value: -0.8311494
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.048795987
+      value: 0.07271612
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9309324
+      value: -0.5491762
       objectReference: {fileID: 0}
     - target: {fileID: 6422317846961068821, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.33566248
+      value: -0.048046663
       objectReference: {fileID: 0}
     - target: {fileID: 8116200600759007677, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: field of view
+<<<<<<< HEAD
       value: 61.877663
 =======
       value: -3.5818124
@@ -718,6 +727,9 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.032176092
 >>>>>>> parent of aa717b4 (.....)
+=======
+      value: 60.000004
+>>>>>>> parent of b03d0e0 (-....)
       objectReference: {fileID: 0}
     - target: {fileID: 9004869125854524366, guid: 12a8c0ae16c566a4cbea728a18228d23, type: 3}
       propertyPath: m_Name
