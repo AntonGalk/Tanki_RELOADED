@@ -1,34 +1,30 @@
-using Unity.Cinemachine;
+using System;
+using System.Collections;
 using UnityEngine;
-
+using Random = UnityEngine.Random;
 
 public class CameraShake : MonoBehaviour
 {
-    private CinemachineBasicMultiChannelPerlin perlin;
-    private float shakeTimer;
-    private float shakeTimerTotal;
-    private float startingShakeIntensity;
+    private Vector3 originalPosition;
 
-    void Start()
+    private void Awake()
     {
-        perlin = gameObject.GetComponent<CinemachineBasicMultiChannelPerlin>();
+        originalPosition = new Vector3(0, 0, 0);
     }
 
-    void Update()
+    public IEnumerator Shake(float shakeMagnitude, float shakeDuration)
     {
-        if (shakeTimer > 0)
+        float elapsedShakeTime = 0;
+
+        while (elapsedShakeTime < shakeDuration)
         {
-            shakeTimer -= Time.deltaTime;
-            perlin.AmplitudeGain = Mathf.Lerp(startingShakeIntensity, 0f, (1 - (shakeTimer / shakeTimerTotal)));
+            elapsedShakeTime += Time.deltaTime;
+            
+            transform.localPosition = originalPosition + Random.insideUnitSphere * shakeMagnitude;
+            
+            yield return null;
         }
-    }
 
-    public void ShakeCamera(float shakeIntensity, float shakeDuration)
-    {
-        perlin.AmplitudeGain = shakeIntensity;
-        
-        startingShakeIntensity =  shakeIntensity;
-        shakeTimerTotal = shakeDuration;
-        shakeTimer = shakeDuration;
+        transform.localPosition = originalPosition;
     }
 }
