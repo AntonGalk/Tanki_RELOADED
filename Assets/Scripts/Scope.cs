@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Scope : MonoBehaviour
@@ -7,8 +8,8 @@ public class Scope : MonoBehaviour
 
     private int cameraZoomChangeValue;
     private float cameraZoomDesired;
-    
-    private bool scoping = false;
+
+    [NonSerialized] public bool scoping = false;
 
     void Start()
     {

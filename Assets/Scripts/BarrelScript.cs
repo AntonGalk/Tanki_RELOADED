@@ -1,94 +1,82 @@
+using System;
 using UnityEngine;
 using TMPro;
+using Random = UnityEngine.Random;
 
 public class BarrelScript : MonoBehaviour
 {
     [SerializeField] private GameObject firePoint;
     
     [SerializeField] private GameObject recoilPoint;
-    [SerializeField] private CameraShake cameraShakeScript;
+    [SerializeField] private CameraShake mainCameraShakeScript;
+    [SerializeField] private CameraShake scopeCameraShakeScript;
+    [SerializeField] private Scope scope;
     [SerializeField] private float recoilCameraShakeMagnitude;
     [SerializeField] private float recoilCameraShakeDuration;
-
-    [SerializeField] private Shell[] ammunitionTypes;
-    
-    [SerializeField] private TextMeshProUGUI reloadTimeRemainingTextBox;
+    [SerializeField] private float scopingRecoilCameraShakeMagnitude;
+    [SerializeField] private float scopingRecoilCameraShakeDuration;
     
     private float reloadTime;
     private float reloadTimeRemaining;
-    private bool reloading;
+    
+    [SerializeField] private Loader loaderScript;
     
     private Rigidbody rb;
+
+    [NonSerialized] public Shell loadedShell;
+    [NonSerialized] public bool readyToFire;
     
     void Start()
     {
-        TankVariables tankVariables = GetComponentInParent<TankVariables>();
-        reloadTime = tankVariables.reloadTime;
-        
         rb = GetComponentInParent<Rigidbody>();
-        reloadTimeRemainingTextBox.enabled = false;
-         
     }
     
     void Update()
     {
-        if (reloading)
+        if (readyToFire)
         {
-            TurretReloading();
-        }
-        
-        if (Input.GetMouseButtonDown(0))
-        {
-            if (reloading)
+            if (Input.GetMouseButtonDown(0))
             {
-                return;
+                Fire();
             }
-            Fire();
         }
     }
 
     private void Fire()
     {
-        Shell shotShell = Instantiate(ammunitionTypes[Random.Range(0, ammunitionTypes.Length)],  firePoint.transform.position, firePoint.transform.rotation);
+        Shell shotShell = Instantiate(loadedShell,  firePoint.transform.position, firePoint.transform.rotation);
         
         ApplyRecoil(shotShell.recoilForce);
-        StartCoroutine(cameraShakeScript.Shake(recoilCameraShakeMagnitude,  recoilCameraShakeDuration));
 
-        TurretRelaodStarted();
+        ShakeCamera();
+        
+        loadedShell = null;
+        readyToFire = false;
+        
+        loaderScript.SetReadyForReaload(true);
     }
 
     private void ApplyRecoil(float recoilValue)
     {
-
         rb.AddForceAtPosition(-recoilPoint.transform.forward * (recoilValue * 5) , recoilPoint.transform.position, ForceMode.Impulse);
     }
 
-    private void TurretRelaodStarted()
+    public void BarrelReadyToFire()
     {
-        reloadTimeRemaining = reloadTime;
-
-        reloading = true;
-        
-        reloadTimeRemainingTextBox.enabled = true;
+        readyToFire = true;
     }
-    
-    
-    private void TurretReloading()
-    {
-        reloadTimeRemainingTextBox.text = Mathf.Round(reloadTimeRemaining).ToString() ;
-        
-        reloadTimeRemaining -= Time.deltaTime;
-        
 
-        if (reloadTimeRemaining <= 0)
+    private void ShakeCamera()
+    {
+        if (!scope.scoping)
         {
-            TurretReadyToFire();
+            StartCoroutine(mainCameraShakeScript.Shake(recoilCameraShakeMagnitude,  recoilCameraShakeDuration));
+        }
+        else if (scope.scoping)
+        {
+            StartCoroutine(scopeCameraShakeScript.Shake(scopingRecoilCameraShakeMagnitude,  scopingRecoilCameraShakeDuration));
         }
     }
-
-    private void TurretReadyToFire()
-    {
-        reloading = false;
-        reloadTimeRemainingTextBox.enabled = false;
-    }
+    
+    
 }

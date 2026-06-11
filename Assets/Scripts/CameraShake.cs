@@ -9,7 +9,7 @@ public class CameraShake : MonoBehaviour
 
     private void Awake()
     {
-        originalPosition = new Vector3(0, 0, 0);
+        originalPosition = transform.localPosition;
     }
 
     public IEnumerator Shake(float shakeMagnitude, float shakeDuration)
