@@ -10,11 +10,13 @@ public class Engine : MonoBehaviour
     
     [SerializeField] private float shakeMagnitude;
 
-    [NonSerialized] public bool turnedOn;
+    [NonSerialized] public bool turnedOn = false;
     
     [SerializeField] private Gear[] gears;
     
     private TankMovement tankMovement;
+    
+    [SerializeField] private EngineStatus engineStatusGUI;
 
     private void Awake()
     {
@@ -26,6 +28,8 @@ public class Engine : MonoBehaviour
         tankMovement =  GetComponentInParent<TankMovement>();
         
         originalPosition = transform.localPosition;
+
+        engineStatusGUI.UpdateEngineStatusGUI(turnedOn);
     }
     
     void Update()
@@ -42,6 +46,7 @@ public class Engine : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.T))
         {
             turnedOn = true;
+            engineStatusGUI.UpdateEngineStatusGUI(turnedOn);
             
             foreach (Gear i in gears)
             {
@@ -85,5 +90,6 @@ public class Engine : MonoBehaviour
     {
         transform.localPosition = originalPosition;
         turnedOn = false;
+        engineStatusGUI.UpdateEngineStatusGUI(turnedOn);
     }
 }
