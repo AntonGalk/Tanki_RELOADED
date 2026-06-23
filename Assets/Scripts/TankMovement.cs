@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal.Internal;
 
 public class TankMovement : MonoBehaviour
 {
@@ -12,7 +13,9 @@ public class TankMovement : MonoBehaviour
     
     private Rigidbody rb;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [NonSerialized] public float forwardSpeed;
+    
+    
     void Start()
     {
         rb =  GetComponent<Rigidbody>();
@@ -21,7 +24,6 @@ public class TankMovement : MonoBehaviour
         Cursor.visible = false;
     }
     
-    // Update is called once per frame
     void Update()
     {
         //Checks if acceleration inputs are made
@@ -44,8 +46,8 @@ public class TankMovement : MonoBehaviour
             UpdateGear(false, trackRight);
         }
         
-        //rb.AddForceAtPosition(trackRight.transform.forward * (rightTrackGear * moveSpeed * Time.deltaTime), trackRight.transform.position, ForceMode.Acceleration);
-        //rb.AddForceAtPosition(trackLeft.transform.forward * (leftTrackGear * moveSpeed * Time.deltaTime), trackLeft.transform.position, ForceMode.Acceleration);
+        forwardSpeed = Vector3.Dot( rb.linearVelocity, transform.forward);
+        Debug.Log(forwardSpeed);
     }
 
     private void UpdateGear(bool speedIncreased, GameObject affectedTrack)
@@ -53,4 +55,6 @@ public class TankMovement : MonoBehaviour
         Gear gearScript = affectedTrack.GetComponent<Gear>(); 
         gearScript.UpdateGear(speedIncreased);
     }
+    
+    
 }

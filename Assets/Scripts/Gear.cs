@@ -17,6 +17,8 @@ public class Gear : MonoBehaviour
     
     private float moveSpeed;
     
+    [NonSerialized] public Engine engine;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,16 +30,20 @@ public class Gear : MonoBehaviour
 
     void FixedUpdate()
     {
-        foreach (WheelCollider i in wheels)
+        if (engine.turnedOn)
         {
-            i.motorTorque = (currentGear * moveSpeed);
+            foreach (WheelCollider i in wheels)
+            {
+                i.motorTorque = (currentGear * moveSpeed);
+            }
         }
-    }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
+        else
+        {
+            foreach (WheelCollider i in wheels)
+            {
+                i.motorTorque = 0;
+            }
+        }
     }
 
     public void UpdateGear(bool speedIncreased)
@@ -47,12 +53,14 @@ public class Gear : MonoBehaviour
             currentGear++;
             UpdateGearInGUI();
             UpdateGearInTankMovement();
+            engine.EngineNewTourqe();
         }
         if (!speedIncreased && currentGear > -maxGear)
         {
             currentGear--; 
             UpdateGearInGUI();
             UpdateGearInTankMovement();
+            engine.EngineNewTourqe();
         }
     }
 
@@ -65,7 +73,7 @@ public class Gear : MonoBehaviour
         return false;
     }
 
-    private void UpdateGearInTankMovement()
+    public void UpdateGearInTankMovement()
     {
         if (IdentifySelf())
         {
@@ -77,7 +85,7 @@ public class Gear : MonoBehaviour
         }
     }
 
-    private void UpdateGearInGUI()
+    public void UpdateGearInGUI()
     {
         trackGearText.text = currentGear.ToString();
     }
