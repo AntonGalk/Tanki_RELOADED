@@ -10,6 +10,9 @@ public class Scope : MonoBehaviour
     private float cameraZoomDesired;
 
     [NonSerialized] public bool scoping = false;
+    
+    [SerializeField] private Rangefinder rangefinder;
+    [SerializeField] private BarrelScript barrelScript;
 
     void Start()
     {
@@ -20,6 +23,14 @@ public class Scope : MonoBehaviour
     {
         if (scoping)
         {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                if (barrelScript.loadedShell != null)
+                {
+                    rangefinder.SetupRangefinderShell();
+                }
+            }
+            
             if (GetScrollDeltaChanged())
             {
                 cameraZoomDesired -= cameraZoomChangeValue * 2;

@@ -24,7 +24,7 @@ public class HighExplosive : Shell
         
         RaycastHit[] hits = Physics.SphereCastAll(transform.position, explotionRadius, transform.forward, 0);
 
-        
+        Debug.Log("HE result: " + transform.position);
         
         if (hits.Length > 0)
         {

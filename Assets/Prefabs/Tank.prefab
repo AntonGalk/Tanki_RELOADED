@@ -131,8 +131,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 340952326636958052}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.012893412, y: 0.9869393, z: -0.10402864, w: -0.12232235}
-  m_LocalPosition: {x: 1.1938332, y: 1.0424712, z: 4.742153}
+  m_LocalRotation: {x: -0.07198609, y: -0.22622678, z: 0.016766954, w: -0.9712664}
+  m_LocalPosition: {x: -2.1851954, y: 0.737108, z: -4.4363937}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -217,7 +217,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: -83.426575
+    Value: 108.665955
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -227,7 +227,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 12.034124
+    Value: 8.477532
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -814,8 +814,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2288643721882781614}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.012893415, y: 0.98693925, z: -0.10402863, w: -0.1223223}
-  m_LocalPosition: {x: 1.1938332, y: 1.0424712, z: 4.742153}
+  m_LocalRotation: {x: 0, y: 0.8769664, z: 0, w: 0.48055172}
+  m_LocalPosition: {x: 1.0104702, y: -1.2229998, z: -0.06634581}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2538,6 +2538,7 @@ GameObject:
   - component: {fileID: 4329216967419238654}
   - component: {fileID: 7558793285772662427}
   - component: {fileID: 6372832294970724028}
+  - component: {fileID: 5028880651103301762}
   m_Layer: 2
   m_Name: Scope
   m_TagString: Untagged
@@ -2575,6 +2576,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scope
   scopeCamera: {fileID: 8388682093445370073}
   thirdPersonCamera: {fileID: 3386870525779335951}
+  rangefinder: {fileID: 5028880651103301762}
+  barrelScript: {fileID: 1430901131326050830}
 --- !u!114 &6372832294970724028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2587,6 +2590,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a8632201d385f949b082e122009234d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+--- !u!114 &5028880651103301762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5663651441727624716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2161148b7634642b87264abdb6dc51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rangefinder
+  rangefinderShell: {fileID: 1576787916087486170, guid: 76a361964768e3e41aa42c37da67ae44, type: 3}
+  barrelScript: {fileID: 1430901131326050830}
+  turret: {fileID: 3946842266409436540}
 --- !u!1 &5674889555391559840
 GameObject:
   m_ObjectHideFlags: 0

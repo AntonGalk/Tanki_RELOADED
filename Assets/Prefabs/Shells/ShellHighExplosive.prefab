@@ -154,9 +154,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighExplosiveScript
   damage: 5
-  velocity: 35
-  weight: 75
+  velocity: 500
+  weight: 15
   recoilForce: 100
+  rb: {fileID: 7887631382272288043}
   explodeEffect: {fileID: 6116385892779146952, guid: 147c509587bd3284788cbc33ca74f94f, type: 3}
   explotionRadius: 5
 --- !u!65 &-7486864030696634150

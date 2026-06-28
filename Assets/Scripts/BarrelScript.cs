@@ -5,7 +5,7 @@ using Random = UnityEngine.Random;
 
 public class BarrelScript : MonoBehaviour
 {
-    [SerializeField] private GameObject firePoint;
+    public GameObject firePoint;
     
     [SerializeField] private GameObject recoilPoint;
     [SerializeField] private CameraShake mainCameraShakeScript;

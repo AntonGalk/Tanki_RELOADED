@@ -154,9 +154,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shell
   damage: 10
-  velocity: 50
-  weight: 10
+  velocity: 500
+  weight: 15
   recoilForce: 100
+  rb: {fileID: 7887631382272288043}
 --- !u!65 &5599623473023968327
 BoxCollider:
   m_ObjectHideFlags: 0

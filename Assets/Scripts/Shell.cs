@@ -5,17 +5,17 @@ using UnityEngine;
 public class Shell : MonoBehaviour
 {
     [SerializeField] protected float damage;
-    [SerializeField] protected float velocity;
-    [SerializeField] protected float weight;
+    public float velocity;
+    public float weight;
     public float recoilForce;
     
-    [NonSerialized] protected Rigidbody rb;
+    public Rigidbody rb;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
     {
-        ApplyForceOnceFired();
         AdjustWeightToRigidbody();
+        ApplyForceOnceFired();
     }
 
     // Update is called once per frame

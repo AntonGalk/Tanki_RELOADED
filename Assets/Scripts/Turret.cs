@@ -11,6 +11,9 @@ public class Turret : MonoBehaviour
     [SerializeField] private float lookRaycastMaxDistance;
     [NonSerialized] public Vector3 cameraRaycastVectorResult;
     [NonSerialized] public Vector3 barrelRaycastVectorResult;
+
+    [NonSerialized] public Transform rangefinderImpactPoint;
+    [NonSerialized] public bool shouldShowRangefinderResult = true;
     
     [SerializeField] private GameObject barrelAnchorRef;
     [SerializeField] private GameObject barrelRef;

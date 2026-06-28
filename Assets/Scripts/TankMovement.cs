@@ -47,7 +47,6 @@ public class TankMovement : MonoBehaviour
         }
         
         forwardSpeed = Vector3.Dot( rb.linearVelocity, transform.forward);
-        Debug.Log(forwardSpeed);
     }
 
     private void UpdateGear(bool speedIncreased, GameObject affectedTrack)
